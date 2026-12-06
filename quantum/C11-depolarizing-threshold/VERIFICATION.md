@@ -6,7 +6,7 @@
 
 **Author of the work being audited.** Sudhish Bommaraju.
 
-**Date of this write-up.** 27 November 2026.
+**Date of this write-up.** 27 November 2026. **Updated 4 December 2026** to record the completed n = 80 certificate, which is now the best certified lower bound in this folder.
 
 **Public problem statement.** [Open Quantum Problems, entry C11](https://openquantumproblems.com/p/C11).
 
@@ -18,7 +18,7 @@
 2. Our results
 3. The state ansatz and computational reduction
 4. Exactly how the work was done
-5. Contents of the n = 52 certificate
+5. Contents of the certificates (n = 52 and n = 80)
 6. Threats to validity, and what a reviewer should check
 7. Ready-to-paste reviewer prompt
 8. Appendix (source of the search scripts, float sweep table, file hashes)
@@ -112,9 +112,10 @@ The previously published **certified** record, and the record this work compares
 
 ### 2.1 What is, and is not, claimed
 
-- **Claimed (n = 52, exact).** There is an explicit 52-qubit, rank-2, permutation-symmetric (Dicke basis) input whose one-shot coherent information on 52 uses of \(D_p\) is certified positive at the exact per-Pauli value \(p=2609/40000=0.065225\), i.e. \(q=0.195675\). The enclosure is \(I_c\in[0.0000000265328328582185,\, 0.0000000332576243421453]\) bits, which lies entirely above zero. Assuming the certifier is sound at n = 52 (see Section 6) and assuming the divisibility argument of Section 1.4, this proves \(Q(D_p)>0\) for all \(p\le 2609/40000\).
+- **Claimed (n = 80, exact).** There is an explicit 80-qubit, rank-2, permutation-symmetric (Dicke basis) input whose one-shot coherent information on 80 uses of \(D_p\) is certified positive at the exact per-Pauli value \(p=32739/500000=0.065478\), i.e. \(q=0.196434\). The enclosure is \(I_c\in[0.0000000233112665052740,\, 0.0000000562771317993376]\) bits, which lies entirely above zero. Assuming the certifier is sound at n = 80 (see Section 6) and assuming the divisibility argument of Section 1.4, this proves \(Q(D_p)>0\) for all \(p\le 32739/500000\). This is the best certified lower bound recorded in this folder.
+- **Also claimed (n = 52, exact).** There is an explicit 52-qubit, rank-2, permutation-symmetric (Dicke basis) input whose one-shot coherent information on 52 uses of \(D_p\) is certified positive at the exact per-Pauli value \(p=2609/40000=0.065225\), i.e. \(q=0.195675\). The enclosure is \(I_c\in[0.0000000265328328582185,\, 0.0000000332576243421453]\) bits, which lies entirely above zero. Assuming the certifier is sound at n = 52 (see Section 6) and assuming the same divisibility argument, this proves \(Q(D_p)>0\) for all \(p\le 2609/40000\). It remains in the record ladder as the previous certified point in this series.
 - **Also claimed (n = 45, exact), with a payload caveat.** A different 45-qubit payload, `EVO1-lbfgs-probe.c128`, was certified positive on the author's laptop at \(p=64973/1000000=0.064973\), \(q=0.194919\). The certificate JSON and the payload itself are **not** among the files used to prepare this document. Only the certifier's one-line terminal output and the 16-character payload-hash prefix are available here. A reviewer cannot re-verify that n = 45 point from this document alone.
-- **Not claimed.** The exact threshold \(q_*\); any capacity formula; optimality of the state or of n; positivity at the float-search thresholds (those are higher than the certified p and are float64 only); and the still-pending n = 80 certification.
+- **Not claimed.** The exact threshold \(q_*\); any capacity formula; optimality of the state or of n; positivity at the float-search thresholds (those are higher than the certified p and are float64 only). Open Quantum Problem C11 is not solved.
 
 ### 2.2 Certified evaluations
 
@@ -124,7 +125,7 @@ The previously published **certified** record, and the record this work compares
 | 45 | EVO1.c128 (prior published record) | 32483/500000 | 0.064966 | 0.194898 | certified-positive | [2.3084062895e-8, 2.7775427735e-8] | same as above | 8361 s | EVO1 deposit log |
 | 45 | EVO1-lbfgs-probe.c128 (laptop polish of EVO1; payload **not** on the machine that prepared this document) | 64973/1000000 | 0.064973 | 0.194919 | certified-positive | [2.14333988063405e-8, 2.50311086769703e-8] | prefix only: 2adfadeca8ca23fc | 3869 s | author's laptop, terminal output |
 | 52 | n52_best.c128 | 2609/40000 | 0.065225 | 0.195675 | certified-positive | [2.65328328582185e-8, 3.32576243421453e-8] | e5a680c41c5cebe4d4052c1ed01a41c3147a5be5d084ab5fd89f88526386c877 | 8650 s (about 2.40 hours) | author's laptop; certificate JSON is on disk |
-| 80 | BEST_n80_p0.065481.c128 | intended 32739/500000 = 0.065478 | 0.065478 | 0.196434 | **pending** | not yet available | 97cd9dc3e67ac3fca40855a9acd99564b5db9bbf06069c4dd0da79215ab12227 | estimated 11 to 19 hours | running on the author's laptop at the time of writing |
+| 80 | n80_best.c128 (identical to BEST_n80_p0.065481.c128) | 32739/500000 | 0.065478 | 0.196434 | certified-positive | [2.33112665052740e-8, 5.62771317993376e-8] | 97cd9dc3e67ac3fca40855a9acd99564b5db9bbf06069c4dd0da79215ab12227 | printed 512613 s (about 142 hours; see timer note below) | author's laptop, 4 December 2026; certificate JSON is on disk |
 
 The n = 45 laptop line is the exact terminal output
 
@@ -140,6 +141,16 @@ n=52 p=0.065225 (2609/40000): certified-positive  I_c in [0.00000002653283285821
 
 The certificate file `cert-n52-p065225.json` reproduces those enclosure endpoints (with more digits) and the full SHA-256, whose first 16 hex characters are `e5a680c41c5cebe4`.
 
+The n = 80 laptop line is the exact terminal output
+
+```
+n=80 p=0.065478 (32739/500000): certified-positive  I_c in [0.0000000233112665052740, 0.0000000562771317993376]  payload sha256 97cd9dc3e67ac3fc  512613s
+```
+
+The certificate file `cert-n80-p065478.json` reproduces those enclosure endpoints (with more digits) and the full SHA-256, whose first 16 hex characters are `97cd9dc3e67ac3fc`. The I_c endpoints are stored as decimal strings, not as rationals. Interpreted as exact decimals they satisfy lower \(> 0\) and upper \(>\) lower, and they equal the certifier's combination \(S_{\mathrm{out}}^{\mathrm{lower}}-S_{\mathrm{joint}}^{\mathrm{upper}}\) and \(S_{\mathrm{out}}^{\mathrm{upper}}-S_{\mathrm{joint}}^{\mathrm{lower}}\) to all 50 stored digits. The exact noise is \(p=32739/500000=0.065478\) and \(q=3p=98217/500000=0.196434\).
+
+**Timer note.** The printed runtime 512613 s is about 142.4 hours. That is longer than the wall-clock span of the successful run, which was started the night of 1 December 2026 and finished on 4 December 2026 (about three days). The figure comes from `time.perf_counter()` in `certify.py`. It should be treated as a timer quirk, not as a precise wall-clock measurement. Earlier attempts at the same command were interrupted (`KeyboardInterrupt`) before this successful run.
+
 **Distinction about the n = 45 polish.** The laptop certificate used `EVO1-lbfgs-probe.c128`, produced by an L-BFGS polish of EVO1 in a separate Claude Code session on the author's machine. Independently, the search machine used for the n = 46 to 80 sweep produced its own L-BFGS polish of EVO1, saved as `results/n45_best.c128`, with SHA-256
 
 ```
@@ -152,15 +163,19 @@ That box file is **not** the laptop payload (different hash prefix). Its float t
 
 | Comparison | \(\Delta p\) | \(\Delta q\) |
 | --- | --- | --- |
+| n = 80 certified vs published EVO1 (0.064966 / 0.194898) | +0.000512 | +0.001536 |
+| n = 80 certified vs this author's n = 45 laptop certificate (0.064973 / 0.194919) | +0.000505 | +0.001515 |
+| n = 80 certified vs this author's n = 52 certificate (0.065225 / 0.195675) | +0.000253 | +0.000759 |
+| n = 80 certified vs Krohn-Grimberghe state A (0.064956 / 0.194868) | +0.000522 | +0.001566 |
 | n = 52 certified vs published EVO1 (0.064966 / 0.194898) | +0.000259 | +0.000777 |
 | n = 52 certified vs this author's n = 45 laptop certificate (0.064973 / 0.194919) | +0.000252 | +0.000756 |
 | n = 52 certified vs Krohn-Grimberghe state A (0.064956 / 0.194868) | +0.000269 | +0.000807 |
 
-The known upper bound remains \(q_*\le 0.25\). The gap from q = 0.195675 to 0.25 is still large. The uncertified arXiv:2609.39747 figure q = 0.2029161, if taken at face value, also sits above this certified point.
+The known upper bound remains \(q_*\le 0.25\). The gap from q = 0.196434 to 0.25 is still large. The uncertified arXiv:2609.39747 figure q = 0.2029161, if taken at face value, also sits above this certified point.
 
 ### 2.4 Float-only search table (not certificates)
 
-A float64 sweep produced candidate states for n = 45, 48, 52, 56, 60, 65, 70, 75, 80. For each n, a float threshold (secant root of \(I_c(p)=0\)) and a conservative 6-decimal "p_safe" with float \(I_c\ge 3\times 10^{-8}\) were recorded, then cross-checked with the deposit's untouched `coh_info.py` in two Fibonacci-sphere bases. **These rows are not exact certificates.** The full table is in Appendix C. The n = 52 certified p equals that row's p_safe. The n = 80 certification was started at p = 0.065478, slightly below that row's p_safe = 0.065481, for enclosure headroom (see Section 4.8).
+A float64 sweep produced candidate states for n = 45, 48, 52, 56, 60, 65, 70, 75, 80. For each n, a float threshold (secant root of \(I_c(p)=0\)) and a conservative 6-decimal "p_safe" with float \(I_c\ge 3\times 10^{-8}\) were recorded, then cross-checked with the deposit's untouched `coh_info.py` in two Fibonacci-sphere bases. **These rows are not exact certificates.** The full table is in Appendix C. The n = 52 certified p equals that row's p_safe. The n = 80 certification was run at p = 0.065478, slightly below that row's p_safe = 0.065481, for enclosure headroom (see Section 4.8), and returned `certified-positive`.
 
 ---
 
@@ -180,7 +195,7 @@ The certifier additionally checks that the 2 by 2 Gram determinant of the two ro
 
 ### 3.2 Payload format
 
-A `.c128` payload is a little-endian `complex128` (`<c16`) array of shape `(2, n+1)`, 16 bytes per entry, so the file size is \(2(n+1)\times 16\) bytes (1696 bytes for n = 52). Rows may be unnormalised. Companion `.json` files store the same amplitudes in text, plus search metadata (for n = 52: `p_float_threshold = 0.06523148718498004`, seed `seeds/n48_pad_low.json`, lift mode `pad_low`). Certification was run at the slightly lower exact value 2609/40000 = 0.065225, not at the float threshold.
+A `.c128` payload is a little-endian `complex128` (`<c16`) array of shape `(2, n+1)`, 16 bytes per entry, so the file size is \(2(n+1)\times 16\) bytes (1696 bytes for n = 52; 2592 bytes for n = 80). Rows may be unnormalised. Companion `.json` files store the same amplitudes in text, plus search metadata. For n = 52: `p_float_threshold = 0.06523148718498004`, seed `seeds/n48_pad_low.json`, lift mode `pad_low`; certification was run at the slightly lower exact value 2609/40000 = 0.065225, not at the float threshold. For n = 80: `p_float_threshold = 0.06548587528618427`, same seed and lift; certification was run at 32739/500000 = 0.065478. The files `n80_best.c128` and `BEST_n80_p0.065481.c128` are byte-identical.
 
 ### 3.3 Schur-Weyl block structure
 
@@ -387,7 +402,7 @@ if n not in rt.ALLOWED_N:
     rt.ALLOWED_N = tuple(range(3, 81))  # the authors' policy constant, not a mathematical restriction
 ```
 
-**This is the only modification of the certifier's runtime behaviour used for n = 52 and for the intended n = 80 run.** It is not a later local edit: it is in the published EVO1 deposit driver. The arithmetic module `depolarizing_capacity_rank_two_v1.py` is byte-identical to the deposit (SHA-256 `ce75b1df...`). No formula, precision parameter (224-bit square roots, 50-digit accumulation, 96 log terms), or classification rule was changed.
+**This is the only modification of the certifier's runtime behaviour used for the n = 52 and n = 80 runs.** It is not a later local edit: it is in the published EVO1 deposit driver. The arithmetic module `depolarizing_capacity_rank_two_v1.py` is byte-identical to the deposit (SHA-256 `ce75b1df...`). No formula, precision parameter (224-bit square roots, 50-digit accumulation, 96 log terms), or classification rule was changed.
 
 What the patch does **not** do:
 
@@ -406,8 +421,9 @@ Empirical enclosure widths, for orientation only:
 | 45 | 0.064966 (EVO1) | about 4.69e-09 | EVO1 certificate |
 | 45 | 0.064973 (laptop polish) | about 3.60e-09 | laptop terminal line |
 | 52 | 0.065225 | about 6.72e-09 | n = 52 certificate |
+| 80 | 0.065478 | about 3.30e-08 | n = 80 certificate |
 
-`results/summary.json` records an extrapolation that the width grows roughly like \(n^3\) and may be about \(2.6\times 10^{-8}\) at n = 80. That is why the n = 80 certification was started at p = 0.065478 rather than at p_safe = 0.065481, with a note in that file that float \(I_c\) at 0.065478 was about \(4.9\times 10^{-8}\). **The \(4.9\times 10^{-8}\) figure is taken from that caveat string; it was not recomputed while writing this document.**
+`results/summary.json` records an extrapolation that the width grows roughly like \(n^3\) and may be about \(2.6\times 10^{-8}\) at n = 80. That is why the n = 80 certification was run at p = 0.065478 rather than at p_safe = 0.065481, with a note in that file that float \(I_c\) at 0.065478 was about \(4.9\times 10^{-8}\). **The \(4.9\times 10^{-8}\) figure is taken from that caveat string; it was not recomputed while writing this document.** The actual certified enclosure width at n = 80 is about \(3.30\times 10^{-8}\), a little wider than that extrapolation, and the certified lower bound is about \(2.33\times 10^{-8}\), so the positivity margin is less than one enclosure width. The interval still lies entirely above zero.
 
 #### Exact commands used on the author's laptop (PowerShell)
 
@@ -419,13 +435,15 @@ python -u certify.py ..\..\probe\n52_best.c128 0.065225 ..\..\probe\cert-n52-p06
 python -u certify.py ..\..\probe\BEST_n80_p0.065481.c128 0.065478 ..\..\probe\cert-n80-p065478.json
 ```
 
-The first two printed the `certified-positive` lines quoted in Section 2.2. The third was still running at the time of writing. The n = 52 certificate JSON produced by the second command is the file summarised in Section 5. The exact certifier was not re-run on n = 52 while preparing this document (the laptop run took 8650 s on one core).
+The first two printed the `certified-positive` lines quoted in Section 2.2. The third later printed the n = 80 `certified-positive` line also quoted in Section 2.2, after earlier attempts were interrupted. The n = 52 and n = 80 certificate JSON files produced by the second and third commands are summarised in Section 5. The exact certifier was not re-run on n = 52 or n = 80 while preparing or updating this document.
 
-A reviewer who can spend a few hours on one CPU core can reproduce the n = 52 line from the public certifier plus `n52_best.c128`. Requirements, per the EVO1 README, are Python >= 3.10, the standard library, and numpy (used to read the payload and for the numerical eigenbasis). Peak RAM at n = 45 was about 850 MB; n = 52 will be higher but should remain modest.
+A reviewer who can spend a few hours on one CPU core can reproduce the n = 52 line from the public certifier plus `n52_best.c128`. Reproducing the n = 80 line takes substantially longer (the laptop printed 512613 s; see the timer note in Section 2.2). Requirements, per the EVO1 README, are Python >= 3.10, the standard library, and numpy (used to read the payload and for the numerical eigenbasis). Peak RAM at n = 45 was about 850 MB; n = 52 and n = 80 will be higher but should remain modest.
 
 ---
 
-## 5. Contents of the n = 52 certificate
+## 5. Contents of the certificates
+
+### 5.1 The n = 52 certificate
 
 File: `cert-n52-p065225.json` (1,846,620 bytes). SHA-256:
 
@@ -465,6 +483,48 @@ The global-trace centre is a ratio that equals 1 in floating-point evaluation at
 
 The payload hash in the certificate matches a direct SHA-256 of `n52_best.c128` (the copy used for this document is byte-identical to the search output `results/n52_best.c128`).
 
+### 5.2 The n = 80 certificate
+
+File: `cert-n80-p065478.json` (4,028,414 bytes after converting the laptop's CRLF line endings to LF for this repository). SHA-256 of the repository file:
+
+```
+30c5459407cd30b5cd777a13d26359774e61de8d4754b0c916cf266581f507a4
+```
+
+The laptop original, written by `json.dumps` on Windows, used CRLF and was 4,057,722 bytes with SHA-256 `d7996d7014e09e8e64bf140672dc889530726576adf5d9b20df36d118c17a1cb`. The two files differ only by line endings; every JSON field is identical. The payload SHA-256 is independent of the certificate's line endings.
+
+It is an `evaluation-v1` document from the certifier, not the flattened "replay" format mentioned in the EVO1 README. Re-verification is by re-running the certifier, not by a separate replay verifier.
+
+Key fields, copied from the file:
+
+| Field | Value |
+| --- | --- |
+| schema | physics-proof-harness/depolarizing-capacity-rank-two-v1/evaluation-v1 |
+| task_id | depolarizing-capacity-threshold-improvement-rank-two-v1 |
+| family_id | full-symmetric-rank-two-n24-45-v1 |
+| candidate_id | BEST_n80_p0.065481 |
+| coefficient_payload_sha256 | 97cd9dc3e67ac3fca40855a9acd99564b5db9bbf06069c4dd0da79215ab12227 |
+| n | 80 |
+| p_per_pauli | "0.065478" |
+| p_exact | 32739/500000 |
+| classification | certified-positive |
+| coherent_information_bits.lower | 0.00000002331126650527400136579897533094691554479214 |
+| coherent_information_bits.upper | 0.00000005627713179933764086238533495706456255384459 |
+| output_entropy_bits | [46.73816908896250683086..., 46.73816909101644888281...] |
+| joint_entropy_bits | [46.73816903473931708347..., 46.73816906565124032559...] |
+| resources.irrep_blocks | 41 (first_row = 40 through 80, even degrees 0 through 80) |
+| resources.maximum_output_dimension | 81 |
+| resources.maximum_joint_dimension | 162 |
+| resources.square_root_bits | 224 |
+| resources.directed_accumulation_decimal_digits | 50 |
+| claim_boundary | "candidate-specific positive coherent information only; no optimized threshold, family completeness, full capacity, zero-capacity, superactivation, novelty, or priority claim" |
+
+The I_c lower endpoint, read as an exact decimal, is strictly greater than 0. The two I_c endpoints coincide exactly (to all 50 stored digits) with \(S_{\mathrm{out}}^{\mathrm{lower}}-S_{\mathrm{joint}}^{\mathrm{upper}}\) and \(S_{\mathrm{out}}^{\mathrm{upper}}-S_{\mathrm{joint}}^{\mathrm{lower}}\). The exact global-trace centre is a ratio that equals 1 in ordinary floating-point evaluation, with \(|\mathrm{centre}-1|\approx 1.04\times 10^{-46}\) and radius about \(8.99\times 10^{-44}\), and the exact inequality (centre minus radius) \(\le 1\le\) (centre plus radius) holds.
+
+**The family_id oddity, again.** The same leftover label `full-symmetric-rank-two-n24-45-v1` appears on the n = 80 certificate, as expected. The `candidate_id` is the original search filename stem `BEST_n80_p0.065481`; certification was at the slightly lower p = 0.065478. That is a naming detail, not a mismatch of the payload.
+
+The payload hash in the certificate matches a direct SHA-256 of `n80_best.c128` and of `BEST_n80_p0.065481.c128` (the two files are byte-identical, and they match the search output `results/n80_best.c128` / `results/BEST_n80_p0.065481.c128`).
+
 ---
 
 ## 6. Threats to validity, and what a reviewer should check
@@ -473,21 +533,22 @@ This section is the most important part of the audit.
 
 ### 6.1 Soundness of the certifier at n > 45 (primary concern)
 
-The published Krohn-Grimberghe checker advertised a family of block lengths n = 24 to 45. The n = 52 certificate exists only because the EVO1 driver assigns `ALLOWED_N = tuple(range(3, 81))` when n is outside that range. If there is a mathematical or numerical reason for the original limit, the n = 52 result could be unsound even though the program printed `certified-positive`.
+The published Krohn-Grimberghe checker advertised a family of block lengths n = 24 to 45. The n = 52 and n = 80 certificates exist only because the EVO1 driver assigns `ALLOWED_N = tuple(range(3, 81))` when n is outside that range (n = 80 is the largest integer in that widened range). If there is a mathematical or numerical reason for the original limit, the n = 52 and n = 80 results could be unsound even though the program printed `certified-positive`.
 
 Points in favour of soundness, which are not a proof:
 
 - The arithmetic is written in terms of a general n; Python `math.comb` and `math.factorial` are exact integers.
 - Interval parameters (224-bit square roots, directed logs, 50-digit accumulation) do not depend on n.
-- The run did not trip the fail-closed checks (trace enclosure, non-invertible eigenbasis, spectrum outside [0, 1] in a way that inverts an interval).
-- The float evaluations at the same p sit inside the exact enclosure, and the enclosure width is a modest increase from n = 45 (about 4.7e-9 to about 6.7e-9), with the lower bound still about four widths above zero.
+- The n = 52 and n = 80 runs did not trip the fail-closed checks (trace enclosure, non-invertible eigenbasis, spectrum outside [0, 1] in a way that inverts an interval).
+- For n = 52, the float evaluations at the same p sit inside the exact enclosure, and the enclosure width is a modest increase from n = 45 (about 4.7e-9 to about 6.7e-9), with the lower bound still about four widths above zero.
+- For n = 80, the enclosure width is about \(3.30\times 10^{-8}\) and the lower bound is about \(2.33\times 10^{-8}\), so the positivity margin is thinner than at n = 52 (less than one enclosure width). The interval still lies entirely above zero.
 
 Points a reviewer should press:
 
-- The original author's `ALLOWED_N` and the leftover `family_id` may reflect a tested range, not an arbitrary label. This work did not obtain an independent proof that every enclosure lemma remains valid at n = 52 or n = 80.
-- Step 4 of the certifier uses a binary64 eigendecomposition whose error is then bounded. At n = 52 the largest joint block is 106 by 106; at n = 80 it would be 162 by 162. If the polar / Gershgorin accounting is slightly incomplete, the defect would be more dangerous at larger dimension, and more dangerous when \(I_c\) itself is only a few times \(10^{-8}\).
+- The original author's `ALLOWED_N` and the leftover `family_id` may reflect a tested range, not an arbitrary label. This work did not obtain an independent proof that every enclosure lemma remains valid at n = 52 or n = 80. That residual risk is more material at n = 80 than at n = 52.
+- Step 4 of the certifier uses a binary64 eigendecomposition whose error is then bounded. At n = 52 the largest joint block is 106 by 106; at n = 80 it is 162 by 162. If the polar / Gershgorin accounting is slightly incomplete, the defect would be more dangerous at larger dimension, and more dangerous when \(I_c\) itself is only a few times \(10^{-8}\).
 - Enclosure width grows with n. A too-narrow (i.e. unsound) enclosure is the failure mode that could create a false `certified-positive`. A merely conservative (too wide) enclosure would, if anything, make positivity harder to certify.
-- This write-up did not re-run the n = 52 certifier. A reviewer who can should.
+- This write-up did not re-run the n = 52 or n = 80 certifier. A reviewer who can should, especially at n = 80.
 
 ### 6.2 The monotonicity / divisibility argument
 
@@ -495,11 +556,11 @@ The certificate is at one exact p. The statement "Q > 0 for all smaller p" uses 
 
 ### 6.3 Payload hash matching
 
-For n = 52, the full SHA-256 of `n52_best.c128` matches the certificate field `coefficient_payload_sha256` and the 16-character prefix printed by the certifier. For the laptop n = 45 point, only a 16-character prefix is available here, and the payload is missing, so that point cannot be re-verified from this document.
+For n = 52, the full SHA-256 of `n52_best.c128` matches the certificate field `coefficient_payload_sha256` and the 16-character prefix printed by the certifier. For n = 80, the full SHA-256 of `n80_best.c128` (and of the identical `BEST_n80_p0.065481.c128`) likewise matches the certificate field and the printed prefix `97cd9dc3e67ac3fc`. For the laptop n = 45 point, only a 16-character prefix is available here, and the payload is missing, so that point cannot be re-verified from this document.
 
 ### 6.4 Is the coherent-information enclosure rigorous?
 
-If the published certifier is sound, yes: the lower and upper bounds are directed, classification requires the lower bound to be strictly positive, and the n = 52 lower bound is about \(2.65\times 10^{-8}\). The enclosure is not a high-precision evaluation of the exact real number \(I_c\); it is an interval that is supposed to contain it. Float values agreeing with the interval is a consistency check, not a substitute for the interval proof.
+If the published certifier is sound, yes: the lower and upper bounds are directed, classification requires the lower bound to be strictly positive, the n = 52 lower bound is about \(2.65\times 10^{-8}\), and the n = 80 lower bound is about \(2.33\times 10^{-8}\). At n = 80 the enclosure is wider (about \(3.30\times 10^{-8}\)), so the lower bound sits closer to zero relative to the interval width than at n = 52. The enclosure is not a high-precision evaluation of the exact real number \(I_c\); it is an interval that is supposed to contain it. Float values agreeing with the interval is a consistency check, not a substitute for the interval proof.
 
 ### 6.5 Float versus exact
 
@@ -511,12 +572,13 @@ The EVO1 deposit, the Krohn-Grimberghe paper, and this work are unrefereed as of
 
 ### 6.7 AI assistance (disclosure)
 
-AI tools were used extensively: the EVO1 state itself was found by an autonomous agent (deposit provenance: Claude Sonnet 5.5); a later n = 45 L-BFGS polish was done in a Claude Code session on the author's laptop; the search code (`fastci.py`, `c11lib.py`, `sweep_n.py`, and related scripts) and the n = 48 to 80 optimisation were written and run with AI assistance (including Grok Bot). Certification uses the published exact certifier, with only the `ALLOWED_N` widening already present in the EVO1 `certify.py` driver. No amplitude in the n = 52 payload was edited by hand. This document was also prepared with AI assistance from the search and certificate files. A reviewer should not treat the presence of AI assistance as evidence for or against correctness; the check is the arithmetic and the payload.
+AI tools were used extensively: the EVO1 state itself was found by an autonomous agent (deposit provenance: Claude Sonnet 5.5); a later n = 45 L-BFGS polish was done in a Claude Code session on the author's laptop; the search code (`fastci.py`, `c11lib.py`, `sweep_n.py`, and related scripts) and the n = 48 to 80 optimisation were written and run with AI assistance (including Grok Bot). Certification uses the published exact certifier, with only the `ALLOWED_N` widening already present in the EVO1 `certify.py` driver. No amplitude in the n = 52 or n = 80 payload was edited by hand. This document was also prepared with AI assistance from the search and certificate files, and this 4 December 2026 update was prepared the same way. A reviewer should not treat the presence of AI assistance as evidence for or against correctness; the check is the arithmetic and the payload.
 
 ### 6.8 Other residual issues
 
-- The n = 80 result was pending. Do not cite q = 0.196434 as certified.
 - Sweeps for n \(\ge\) 65 hit the 40-minute budget while still improving, so even the float thresholds there may not be locally optimised.
+- The n = 80 printed runtime 512613 s is a timer quirk and should not be treated as a precise wall-clock measurement (Section 2.2).
+- Relative to its enclosure width, the n = 80 positivity margin is thinner than the n = 52 margin (Section 6.1 and 6.4).
 - `coh_info.py` at large n has condition numbers of about 5 to 6 in the Fibonacci basis (see Appendix C). That is far healthier than the equatorial DFT warning in the deposit, but it is still a float evaluator.
 - Two n = 45 polishes exist and must not be confused (Section 2.2).
 
@@ -527,7 +589,7 @@ AI tools were used extensively: the EVO1 state itself was found by an autonomous
 A reviewer, including an AI model such as GPT-5.2 Astra, may paste the following prompt together with this entire document.
 
 ```
-You are auditing a claimed improvement of a certified lower bound on Open Quantum Problem C11 (quantum capacity threshold of the qubit depolarizing channel). The authors explicitly do not claim to have solved C11 or to have found the exact threshold. They claim a candidate-specific exact-arithmetic certificate of positive coherent information for one 52-qubit rank-2 symmetric input at per-Pauli p = 2609/40000 = 0.065225 (q = 3p = 0.195675), improving on the previously published certified point p = 32483/500000 = 0.064966 (q = 0.194898).
+You are auditing a claimed improvement of a certified lower bound on Open Quantum Problem C11 (quantum capacity threshold of the qubit depolarizing channel). The authors explicitly do not claim to have solved C11 or to have found the exact threshold. They claim a candidate-specific exact-arithmetic certificate of positive coherent information for one 80-qubit rank-2 symmetric input at per-Pauli p = 32739/500000 = 0.065478 (q = 3p = 0.196434), improving on this author's earlier certified n = 52 point p = 2609/40000 = 0.065225 (q = 0.195675) and on the previously published certified point p = 32483/500000 = 0.064966 (q = 0.194898).
 
 Please do the following, and report mistakes, gaps, hidden assumptions, and overclaims even if they are small.
 
@@ -535,14 +597,14 @@ Please do the following, and report mistakes, gaps, hidden assumptions, and over
 
 2. Check every numerical value you can against the tables, terminal lines, certificate fields, and file hashes in the document. Look for transcription errors, p/q mix-ups, and any place a float threshold is treated as if it were certified.
 
-3. Inspect the description of the certifier, especially the ALLOWED_N policy constant originally equal to range(24, 46), the certify.py patch that sets ALLOWED_N = range(3, 81), and the leftover family_id "full-symmetric-rank-two-n24-45-v1" on an n = 52 certificate. Give your best assessment of whether that patch is merely administrative or whether it threatens soundness at n = 52. State your confidence honestly.
+3. Inspect the description of the certifier, especially the ALLOWED_N policy constant originally equal to range(24, 46), the certify.py patch that sets ALLOWED_N = range(3, 81), and the leftover family_id "full-symmetric-rank-two-n24-45-v1" on the n = 52 and n = 80 certificates. Give your best assessment of whether that patch is merely administrative or whether it threatens soundness at n = 52 and, more sharply, at n = 80. State your confidence honestly.
 
 4. Check the state convention (two unnormalised Dicke rows, joint-trace normalisation, not necessarily equal-weight) and the Schur-Weyl reduction, at the level of internal consistency with the cited code.
 
-5. If you can run Python, re-run the published certifier on n52_best.c128 at p = 0.065225 and compare classification, enclosure, and payload SHA-256 with the document. If you cannot run it, say so, and list the checks you were able to do instead.
+5. If you can run Python, re-run the published certifier on n80_best.c128 at p = 0.065478, and if possible also on n52_best.c128 at p = 0.065225, and compare classification, enclosure, and payload SHA-256 with the document. If you cannot run it, say so, and list the checks you were able to do instead (including the payload hash and the I_c lower endpoint being strictly positive).
 
 6. End with a verdict in one of these forms, with a short justification:
-   - the n = 52 certified-positive claim appears sound, subject to named residual risks;
+   - the n = 80 certified-positive claim appears sound, subject to named residual risks;
    - the claim is plausible but you found gaps that must be closed before it is believed;
    - you found a concrete error or overclaim that undermines the result.
 Do not compliment the authors. Do not restate their claim as a solution of C11.
@@ -821,7 +883,7 @@ print(f"FINAL n={n} thr={best[0]:.8f}",flush=True)
 
 ### Appendix B. File hashes
 
-Computed from the files on disk while writing this document.
+Computed from the files on disk while writing this document. The n = 80 certificate hashes below were added on 4 December 2026.
 
 ```
 e5a680c41c5cebe4d4052c1ed01a41c3147a5be5d084ab5fd89f88526386c877  n52_best.c128
@@ -830,8 +892,12 @@ e5a680c41c5cebe4d4052c1ed01a41c3147a5be5d084ab5fd89f88526386c877  n52_best.c128
 cff4d52bf0954ac315c2a9512b64180617835ac213b2ec92f5fa9877f7fdf335  cert-n52-p065225.json
 1e56f9022fa1c1a8952c05b505853a3be86c0bd126a438fe60bed8e9e43404aa  results/n45_best.c128
         (box polish of EVO1; NOT the laptop payload EVO1-lbfgs-probe.c128)
-97cd9dc3e67ac3fca40855a9acd99564b5db9bbf06069c4dd0da79215ab12227  BEST_n80_p0.065481.c128
-        (identical to results/n80_best.c128)
+97cd9dc3e67ac3fca40855a9acd99564b5db9bbf06069c4dd0da79215ab12227  n80_best.c128
+        (identical to BEST_n80_p0.065481.c128 and to results/n80_best.c128)
+f351ec1c3b258bf3dcd81d742a1aeaac22732317bb0d6960dd87a960fb4d46f9  n80_best.json
+30c5459407cd30b5cd777a13d26359774e61de8d4754b0c916cf266581f507a4  cert-n80-p065478.json
+        (LF repository copy; the laptop CRLF original hashed to
+         d7996d7014e09e8e64bf140672dc889530726576adf5d9b20df36d118c17a1cb)
 7f11f2f1f58ccc2191be5dd4475d635238e65e0d4c6977002d2bd79a4867c5ae  payloads/EVO1.c128
 8deb4ef55977ac95e902748e87d945ab264dfcc9f35931bc115307e3a8a08a99  exact/certify.py
 ce75b1df1b327726e58a92b8926c9843cd9e668176340799a905ec5c3cd1ae34  exact/depolarizing_capacity_rank_two_v1.py
@@ -866,7 +932,7 @@ Source: `results/summary.json`. Record used for the "gain" columns in that file 
 | 75 | 0.065468056 | 0.196404169 | 0.065462 | 0.196386 | 3.4553847529417225e-08 | 3.4553849309384542e-08 | 3.4553846405959734e-08 | 2.9034248082474533e-15 | -3.5527136788005009e-15, -7.4384942649885488e-15 | 8.7310157747692822e-22 | 0.0000000000000000e+00 | 5.989108048297, 5.989108048297 | 0.000489 | True | `0fc16b66d9601157f15f386aa551f934155bf24b2ee093ce051e720b0dfe6e29` |
 | 80 | 0.065485873 | 0.196457620 | 0.065481 | 0.196443 | 3.0380793307216153e-08 | 3.0380805771303431e-08 | 3.0380801209655350e-08 | 4.5616480800765146e-15 | -4.2188474935755949e-15, 1.3322676295501878e-15 | 4.2434284802001673e-22 | 0.0000000000000000e+00 | 6.279937874199, 6.279937874199 | 0.000508 | True | `97cd9dc3e67ac3fca40855a9acd99564b5db9bbf06069c4dd0da79215ab12227` |
 
-Notes attached to that file, quoted in substance: the table is float64 only; enclosure width was extrapolated to about 2.6e-8 at n = 80, which is why certification of the n = 80 state was started at p = 0.065478; sweeps hit a 40-minute budget and n >= 65 was still climbing.
+Notes attached to that file, quoted in substance: the table is float64 only; enclosure width was extrapolated to about 2.6e-8 at n = 80, which is why certification of the n = 80 state was run at p = 0.065478; sweeps hit a 40-minute budget and n >= 65 was still climbing. The n = 80 certificate later returned an enclosure width of about 3.30e-8 and a certified-positive classification.
 
 Method string from the same file: "fastci.py polynomial kernel (positive coefficients, sparse k-l=x-y) + scipy L-BFGS-B; seeds lifted by zero-padding low Dicke indices (pad_low); float thresholds by secant; p_safe = largest 6-dp p with float I_c >= 3e-8 bits".
 
@@ -877,9 +943,9 @@ These are repeated from the body for convenience.
 1. The laptop n = 45 payload `EVO1-lbfgs-probe.c128` and its certificate JSON are not on the disk used for this document. Only the terminal line and the hash prefix `2adfadeca8ca23fc` are known.
 2. The original `validate.py` run transcript was not saved. The n = 3, n = 8, and EVO1-fastci numbers in Section 4.2 were obtained by re-running the same script while writing this document. The two-basis EVO1 cross-check was already saved.
 3. The float I_c about 4.9e-8 at p = 0.065478 for the n = 80 state is taken from a caveat string in `summary.json` and was not recomputed here.
-4. The n = 80 exact certification had not finished.
-5. The n = 52 certifier was not re-run while writing this document.
-6. Soundness of the published certifier at n > 45 was not independently proved. The `ALLOWED_N` widening is the central residual risk.
+4. The n = 80 exact certification finished on 4 December 2026 and printed `certified-positive`. This update checked the certificate JSON and payload hash against that terminal line; the certifier itself was not re-run here. The printed runtime 512613 s is a timer quirk (Section 2.2).
+5. The n = 52 certifier was not re-run while writing this document, and neither the n = 52 nor the n = 80 certifier was re-run for the 4 December 2026 update.
+6. Soundness of the published certifier at n > 45 was not independently proved. The `ALLOWED_N` widening is the central residual risk, and it is more material at n = 80 than at n = 52.
 7. The divisibility / monotonicity argument was not re-proved in this document.
 8. This work is unrefereed.
 
